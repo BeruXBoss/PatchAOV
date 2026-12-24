@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeruXBoss 1.0 — bản no-key</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0d1117; color: #e6edf3; line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .hero { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; margin-bottom: 24px; }
+  .sub { color: #8b949e; margin-bottom: 28px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  .btn {
+    display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px;
+    background: #238636; color: #fff; text-decoration: none; margin-right: 10px;
+  }
+  .btn.alt { background: #21262d; border: 1px solid #30363d; color: #e6edf3; }
+  .btn:active { transform: scale(.99); }
+  code { background: #1f2937; border-radius: 6px; padding: 2px 6px; font-size: 13px; word-break: break-all; }
+  .hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #8b949e; word-break: break-all; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  h2 { font-size: 18px; margin-top: 0; }
+  a { color: #58a6ff; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 20px; background: #1f6feb33; color: #79c0ff; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="BeruXBoss.jpg" alt="BeruXBoss">
+  <h1>BeruXBoss 1.0 <span class="tag">no-key</span></h1>
+  <p class="sub">com.yong38icu.patchaov · iOS 14+ · arm64 · bản chưa ký</p>
+
+  <div class="card">
+    <a class="btn" href="ipa/BeruXBoss.ipa" download>Tải IPA</a>
+    <a class="btn alt" href="docs/HUONG_DAN_CAP_NHAT.md">Hướng dẫn</a>
+    <a class="btn alt" href="docs/ANTI_BAN.md">Anti-ban</a>
+    <p class="hash" style="margin-top:16px">
+      SHA256: 6634315ed5245f227cbccf4268de55403f104c39392861ca094a01c0bb5c9376
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Cài đặt</h2>
+    <ul>
+      <li><b>TrollStore</b> (iOS 15.0–17.0): mở IPA bằng TrollStore → Install.</li>
+      <li><b>Sideloadly / AltStore / E-sign</b>: ký bằng Apple ID/cert của bạn → cài.</li>
+      <li>Mở app → không còn màn hình nhập Key → bấm <b>Cài đặt ngay</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Patch gồm gì</h2>
+    <ul>
+      <li><code>0x100b9baf0</code> _apiclient_is_activated → luôn trả 1</li>
+      <li><code>0x100051578</code> isLicenseActive() → luôn trả 1</li>
+      <li><code>0x1000513bc</code> gate nhập Key → ret</li>
+      <li><code>0x101eb3341</code> khối hằng số __const 80B → bù delta cho hash mới khớp</li>
+    </ul>
+    <p>Chi tiết: <a href="reports/BAOCAO_PatchAOV_fix.txt">báo cáo</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Cập nhật khi game mới</h2>
+    <p>Tải IPA gốc bản mới → chạy <code>python3 tools/aov_patch.py patch new.ipa out.ipa</code> → ký lại → cài đè. Chi tiết trong <a href="docs/HUONG_DAN_CAP_NHAT.md">HUONG_DAN_CAP_NHAT.md</a>.</p>
+  </div>
+</main>
+</body>
+</html>
