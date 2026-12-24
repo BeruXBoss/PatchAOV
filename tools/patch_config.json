@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "source": {
+    "label": "BeruXBoss 1.0 (build 1) — com.yong38icu.patchaov",
+    "binary_sha256": "31540e36325b4461be82404d10a9be1b1ec2d4f77b21f140cfdb925b5204fb89",
+    "patched_binary_sha256": "b2e9488abdb6f44bd1e3a908a8c29847c221f258523d1500413cecc5920289d3",
+    "ipa_sha256": "083cdc0c2678bcf22bfa84e23628e48e389d5b36763bd9b575210a4a03b49b6a"
+  },
+  "patches": [
+    {
+      "name": "gate_presenter (presentLicenseGateWithCompletion -> ret)",
+      "va": "0x1000513bc",
+      "orig_bytes": "ffc301d1",
+      "bytes": "c0035fd6"
+    },
+    {
+      "name": "isLicenseActive() -> return 1",
+      "va": "0x100051578",
+      "orig_bytes": "fd7bbfa9fd030091",
+      "bytes": "20008052c0035fd6"
+    },
+    {
+      "name": "_apiclient_is_activated -> return 1",
+      "va": "0x100b9baf0",
+      "orig_bytes": "ff8303d1fc6f08a9",
+      "bytes": "20008052c0035fd6"
+    }
+  ],
+  "const_block": {
+    "va": "0x101eb3341",
+    "orig_hex": "0eac77bc2b4033eefa436e94e1b5e2c3c09b62ca66343f5e082299de24cd46916d0c4a7ae4e9b88ffe7f5fe71b002c63f3163a207d4d3db686399cb4e48b74194d7d843cdd6b31c515fb78539e0182c1",
+    "patched_hex": "8444aa46de5a35460d3c24155b961a3e6bcc6ce36f3e8871e0240a42d09a75e98ed2ac7b08cabe0ea757a7e003ec9aa3682bd7b9aa307d5f319fa3584e481dfb96343124cda8a32b0bc40b6256e614ca",
+    "xor_hex": "8ae8ddfaf51a06a8f77f4a81ba23f8fdab570e29090ab72fe806939cf4573378e3dee601ec2306815928f80718ecb6c09b3ded99d77d40e9b7a63fecaac369e2db49b51810c392ee1e3f7331c8e7960b"
+  }
+}
