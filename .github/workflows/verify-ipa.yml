@@ -1,0 +1,32 @@
+name: Verify iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ipa/**"
+      - "scripts/verify_ipa.sh"
+      - ".github/workflows/verify-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify approved IPA hash and Apple signature
+        env:
+          EXPECTED_IPA_SHA256: ${{ secrets.EXPECTED_IPA_SHA256 }}
+        run: |
+          chmod +x scripts/verify_ipa.sh
+          scripts/verify_ipa.sh ipa/BeruXBoss.ipa
+
+      - name: Upload verified IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeruXBoss-verified-IPA
+          path: ipa/BeruXBoss.ipa
+          if-no-files-found: error
